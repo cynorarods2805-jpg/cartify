@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Registration Type | Online Shopping Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='choose_role.css') }}">
+</head>
+<body>
+  <div class="container">
+   <a href="{{ url_for('about') }}">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo" class="logo">
+</a>
+
+    <p class="subtitle">Please choose how you want to join our Online Shopping Platform</p>
+
+    <div class="role-selection">
+      <!-- Customer option -->
+      <div class="role-card" onclick="location.href='/user_register'">
+        <img src="static/images/user.png" alt="User Icon">
+        <h2>USER</h2>
+        <p>Shop from a wide range of products and enjoy amazing deals!</p>
+        <button>Select</button>
+      </div>
+
+      <!-- Seller option -->
+      <div class="role-card" onclick="location.href='/seller_register'">
+        <img src="static/images/seller.png" alt="Seller Icon">
+        <h2>SELLER</h2>
+        <p>Sell your products online and grow your business with us!</p>
+        <button>Select</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

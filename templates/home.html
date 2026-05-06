@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+<!-- 🚨 Flash Message (fixed, centered, doesn't expand container) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show text-center flash-alert"
+           role="alert"
+           style="
+             background-color: {% if category == 'danger' %}#f8d7da{% elif category == 'success' %}#d1e7dd{% elif category == 'warning' %}#fff3cd{% else %}#cfe2ff{% endif %};
+             color: {% if category == 'danger' %}#842029{% elif category == 'success' %}#0f5132{% elif category == 'warning' %}#664d03{% else %}#084298{% endif %};
+             border: 1px solid rgba(0, 0, 0, 0.1);
+           ">
+        <strong>{{ message }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"
+                style="position: absolute; right: 10px; top: 10px;"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+
+
+  <div class="container">
+    <a href="{{ url_for('about') }}">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo" class="logo">
+</a>
+
+    
+    <form action="/login" method="POST">
+      <select name="user_type" required>
+        <option value="">Select Role</option>
+        <option value="customer">Customer</option>
+        <option value="seller">Seller</option>
+      </select>
+
+      <input type="email" name="email" placeholder="Enter your Email" required>
+      <input type="password" name="password" placeholder="Enter your Password" required>
+
+      <button type="submit">Login</button>
+
+      <div class="signup-link">
+        New here? <a href="{{ url_for('choose_role') }}">Create an Account</a>
+      </div>
+    </form>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

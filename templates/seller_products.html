@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Products - Seller Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='seller_products.css') }}">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+      <header class="header">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo" class="title-image">
+    <div>
+    <h1>Manage Your Products</h1>
+    <!-- Search Form -->
+      <br>
+      <p>Want to update existing products?</p>
+     <form action="{{ url_for('seller_products_search') }}" method="POST">
+      <input type="text" name="product_id" placeholder="Enter Product ID" class="search">
+      <button type="submit" class="search">Search Product </button>
+    </form>
+     </div>
+    
+    <a href="{{ url_for('seller_add_product') }}" class="btn-back">Add New Product</a>
+
+  </header>
+   
+  <!-- Search Section -->
+  <section>
+    
+
+  
+   
+
+    <!-- Edit Form (Visible only if product selected) -->
+    {% if selected_product %}
+    <hr>
+    <form action="{{ url_for('seller_product_update', product_id=selected_product.product_id) }}" method="POST">
+      <h4>Editing: {{ selected_product.product_name }} (ID: {{ selected_product.product_id }})</h4>
+
+      <label>Price</label>
+      <input type="text" name="price" value="{{ selected_product.price }}" required>
+
+      <label>Stock</label>
+      <input type="text" name="stock" value="{{ selected_product.stock }}" required>
+
+      <label>Discount (%)</label>
+      <input type="text" name="discount" value="{{ selected_product.discount or '0' }}">
+
+      <label>Description</label>
+      <textarea name="description">{{ selected_product.description or '' }}</textarea>
+
+      <div style="margin-top:10px">
+        <button type="submit">Save changes</button>
+        <button type="submit"
+                formaction="{{ url_for('seller_product_delete', product_id=selected_product.product_id) }}"
+                formmethod="post"
+                style="background:#ef4444;color:#fff;">
+          Delete
+        </button>
+      </div>
+    </form>
+    {% endif %}
+  </section>
+
+  <!-- Product Display Section -->
+  <section>
+    <h2>All Existing Products</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Image</th>
+          <th>Product Name</th>
+          <th>Category ID</th>
+          <th>Category Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Discount</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>
+            <div class="product-line">
+              <img src="{{ url_for('static', filename='products/' ~ (product.image or 'tshirt.png')) }}"
+                   alt="Product Image" class="product-line-image">
+
+              <p><strong>Product ID:</strong> {{ product.product_id }}</p>
+              <p><strong>Product Name:</strong> {{ product.product_name }}</p>
+              <p><strong>Price:</strong> ₹{{ product.price }}</p>
+              <p><strong>Discount:</strong> {{ product.discount or 0 }}%</p>
+              <p><strong>Category Name:</strong> {{ product.category_name or '-' }}</p>
+              <p><strong>Category ID:</strong> {{ product.category_id }}</p>
+              <p><strong>Quantity:</strong> {{ product.stock }}</p>
+              <p><strong>Description:</strong> {{ (product.description or '')[:100] }}
+                {% if product.description and product.description|length > 100 %}...{% endif %}
+              </p>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9">No products found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Add New Product Button -->
+    <div style="margin-top:20px;">
+    </div>
+  </section>
+
+</body>
+</html>

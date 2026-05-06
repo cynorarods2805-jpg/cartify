@@ -1,0 +1,191 @@
+/* General Page Setup */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #f8f9fa, #e6f7f7);
+  color: #333;
+}
+
+/* Header */
+.header {
+  background-color: #008080;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom:10px;
+}
+
+.logo {
+  width: 160px;
+  height: auto;
+  border-radius: 15px;
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+/* Intro Section */
+.intro {
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+
+.intro h2 {
+  color: #008080;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.intro span {
+  color: #ff6f61;
+  font-weight: 600;
+}
+
+.intro p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.1em;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 40px 20px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 300px;
+  padding: 30px 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card img {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  color: #008080;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+/* Mission Section */
+.mission {
+  background: #f0fdfa;
+  text-align: center;
+  padding: 60px 20px;
+  border-top: 3px solid #008080;
+}
+
+.mission h2 {
+  color: #008080;
+  margin-bottom: 20px;
+}
+
+.mission p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #444;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+  background-color: #008080;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 30px;
+  font-size: 0.95em;
+}
+
+/* Developer Section */
+.developers {
+  background-color: #f8ffff;
+  text-align: center;
+  padding: 60px 20px;
+  border-top: 3px solid #008080;
+}
+
+.developers h2 {
+  color: #008080;
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.developers p {
+  color: #555;
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+.developer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.dev-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 260px;
+  padding: 25px 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dev-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dev-card img {
+  width: 100px;
+  height: auto;
+  border-radius: 15px;
+  object-fit: auto;
+  margin-bottom: 10px;
+}
+
+.dev-card h3 {
+  color: #008080;
+  margin-bottom: 5px;
+}
+
+.dev-card p {
+  font-size: 0.95em;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.dev-card .contact {
+  font-style: italic;
+  color: #444;
+  font-size: 0.9em;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Seller Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='seller_dashboard.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="header">
+   <a href="{{ url_for('about') }}">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo" class="title-image">
+   </a>
+
+      <h1 class="welcome-text">Welcome, {{ seller.seller_name }}</h1>
+    <div class="account-dropdown">
+         <button id="accountBtn" style="background-color: teal; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer;">
+  <i class="fa-solid fa-user"></i> MY ACCOUNT
+</button>
+
+      <div class="dropdown-content">
+        <p><strong>Name:</strong> {{ seller.seller_name }}</p>
+        <p><strong>Email:</strong> {{ seller.email }}</p>
+        <p><strong>Phone:</strong> {{ seller.phone }}</p>
+        <p><strong>Store Name:</strong> {{ seller.company_name }}</p>
+        <p><strong>GST Number:</strong> {{ seller.gst_number }}</p>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- Dashboard Content -->
+  <main class="dashboard">
+    <div class="card">
+      <h1>PRODUCTS</h1>
+     <p> Easily manage your products and orders all in one place.
+          Add, update, or remove items anytime with just a few clicks.</p>
+       <img src="{{ url_for('static', filename='images/manage_products.png') }}" alt="Products">
+      <h3>{{ product_count }}</h3>
+      <a href="{{ url_for('seller_products') }}" class="btn">Manage</a>
+    </div>
+
+    <div class="card">
+      <h1>ORDER DETAILS</h1>
+     <p> Easily view all your past and current orders in one place.
+         Track order status, delivery updates, and item details with just a click.</p>
+      <img src="{{ url_for('static', filename='images/order_details.png') }}" alt="Order Details">
+      <h3>{{ product_count }}</h3>
+      <a href="{{ url_for('seller_orders') }}" class="btn">Manage</a>
+    </div>
+  </main>
+
+</body>
+</html>

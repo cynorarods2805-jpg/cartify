@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | Online Shopping Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='customer_dashboard.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <a href="{{ url_for('about') }}">
+        <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo">
+      </a>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder=" 🔍 Search for products, brands, and more...">
+    </div>
+
+    <div class="account">
+      <button id="accountBtn"><i class="fa-solid fa-user"></i>  MY ACCOUNT</button>
+
+      <div class="dropdown" id="accountDropdown">
+        <h3>Account Details</h3>
+        <p><strong>Name:</strong> {{ user.user_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Address:</strong> {{ user.address }}</p>
+        <p><strong>City:</strong> {{ user.city }}</p>
+        <p><strong>State:</strong> {{ user.state }}</p>
+        <p><strong>Pincode:</strong> {{ user.pincode }}</p>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Section -->
+  <section class="categories">
+    <h1>SHOP BY CATEGORIES</h1>
+    <div class="category-grid">
+      <a href="{{ url_for('view_category_products', category_id=1) }}" class="category-link">
+        <div class="category-card">
+          <h2>FASHION</h2>
+          <br><br>
+          <img src="{{ url_for('static', filename='images/fashion_icon.png') }}" alt="Fashion">
+          <br><br><br><br><br>
+          <p>Upgrade your style with latest trends in clothing</p>
+        </div>
+      </a>
+      
+      <div class="category-card">
+        <h2>BOOKS & STATIONARY</h2>
+        <img src="{{ url_for('static', filename='images/books_icon.png') }}" alt="Books">
+        <p>Books, journal and supplies to fuel your creativity and learning</p>
+      </div>
+
+      <div class="category-card">
+        <h2>HOME APPLIANCES</h2>
+        <br><br>
+        <img src="{{ url_for('static', filename='images/homeappliances.png') }}" alt="Home Appliances">
+        <br><br><br><br>
+        <p>Find reliable apps that make everyday tasks easier and smarter</p>
+      </div>
+
+      <div class="category-card">
+        <h2>BEAUTY</h2>
+        <img src="{{ url_for('static', filename='images/beauty.png') }}" alt="Beauty">
+        <br><br>
+        <p>Skincare and makeup for your perfect glow</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Dropdown toggle for "My Account"
+    const accountBtn = document.getElementById('accountBtn');
+    const accountDropdown = document.getElementById('accountDropdown');
+
+    accountBtn.addEventListener('click', () => {
+      accountDropdown.classList.toggle('show');
+    });
+
+    window.addEventListener('click', (event) => {
+      if (!accountBtn.contains(event.target) && !accountDropdown.contains(event.target)) {
+        accountDropdown.classList.remove('show');
+      }
+    });
+
+    // ✅ Auto fade flash message after 2.5 seconds
+    setTimeout(() => {
+      document.querySelectorAll('.alert').forEach(alert => {
+        alert.classList.remove('show');
+        alert.style.opacity = '0';
+        setTimeout(() => alert.remove(), 500);
+      });
+    }, 2500);
+  </script>
+</body>
+</html>

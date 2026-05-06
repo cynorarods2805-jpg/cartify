@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Seller Orders</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='seller_orders.css') }}">
+</head>
+<body>
+  <header class="header">
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo" class="title-image">
+    <h1> Seller Orders</h1>
+    <a href="{{ url_for('seller_products') }}" class="btn-back">← Back to Products</a>
+  </header>
+
+  <main class="container">
+    {% if orders %}
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order Item ID</th>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Buyer ID</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Discount</th>
+            <th>Subtotal</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.order_item_id }}</td>
+            <td>{{ order.order_id }}</td>
+            <td>{{ order.product_name }}</td>
+            <td>{{ order.buyer_id }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>₹{{ "%.2f"|format(order.price) }}</td>
+            <td>{{ order.discount }}%</td>
+            <td>₹{{ "%.2f"|format(order.subtotal) }}</td>
+            <td>
+              <span class="status {{ order.order_status|lower }}">
+                {{ order.order_status|capitalize }}
+              </span>
+            </td>
+            <td>
+            <button 
+  class="btn-view"
+  onclick="showDetails(
+    `{{ order.order_id }}`,
+    `{{ order.order_item_id }}`,
+    `{{ order.product_name | escape }}`,
+    `{{ order.quantity }}`,
+    `{{ order.price }}`,
+    `{{ order.discount }}`,
+    `{{ order.subtotal }}`,
+    `{{ order.total_amount }}`,
+    `{{ order.payment_status }}`,
+    `{{ order.order_status }}`,
+    `{{ order.buyer_id }}`,
+    `{{ order.ordered_at.strftime('%d-%m-%Y %H:%M') if order.ordered_at else 'N/A' }}`,
+    `{{ order.delivery_date.strftime('%d-%m-%Y') if order.delivery_date else 'N/A' }}`
+  )"
+>
+  View Details
+</button>
+
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-orders">No orders found 💤</p>
+    {% endif %}
+  </main>
+
+  <!-- ====== Modal Popup ====== -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Order Details</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    function showDetails(orderId, orderItemId, productName, quantity, price, discount, subtotal, totalAmount, paymentStatus, orderStatus, buyerId, orderedAt, deliveryDate) {
+      const body = `
+        <p><strong>Order ID:</strong> ${orderId}</p>
+        <p><strong>Order Item ID:</strong> ${orderItemId}</p>
+        <p><strong>Product:</strong> ${productName}</p>
+        <p><strong>Quantity:</strong> ${quantity}</p>
+        <p><strong>Price:</strong> ₹${price}</p>
+        <p><strong>Discount:</strong> ${discount}%</p>
+        <p><strong>Subtotal:</strong> ₹${subtotal}</p>
+        <p><strong>Total Amount:</strong> ₹${totalAmount}</p>
+        <p><strong>Payment Status:</strong> ${paymentStatus}</p>
+        <p><strong>Order Status:</strong> ${orderStatus}</p>
+        <p><strong>Buyer ID:</strong> ${buyerId}</p>
+        <p><strong>Ordered At:</strong> ${orderedAt}</p>
+        <p><strong>Delivery Date:</strong> ${deliveryDate}</p>
+      `;
+      document.getElementById('modal-body').innerHTML = body;
+      document.getElementById('detailsModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('detailsModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('detailsModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

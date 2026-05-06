@@ -1,0 +1,205 @@
+/* Page setup */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  /* prefer a filename without spaces OR keep quotes (both work) */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("images/login page bg.jpeg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px auto;   
+}
+/* Container */
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  width: 80%;
+  max-width: 900px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Title */
+.container h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.subtitle {
+  font-size: 1.1em;
+  color: #f1f1f1;
+  margin-bottom: 40px;
+}
+
+/* Role selection layout */
+.role-selection {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* Individual cards */
+.role-card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 15px;
+  width: 300px;
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.role-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Images */
+.role-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+}
+
+/* Headings */
+.role-card h2 {
+  font-size: 1.6em;
+  color: #008080;
+  margin-bottom: 10px;
+}
+
+/* Paragraph */
+.role-card p {
+  font-size: 0.95em;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.role-card button {
+  padding: 10px 25px;
+  background: #008080;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.role-card button:hover {
+  background: #008080;
+}
+/* Container */
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  width: 80%;
+  max-width: 900px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Title */
+.container h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.subtitle {
+  font-size: 1.1em;
+  color: #f1f1f1;
+  margin-bottom: 40px;
+}
+
+/* Role selection layout */
+.role-selection {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* Individual cards */
+.role-card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 15px;
+  width: 300px;
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.role-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Images */
+.role-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+}
+
+/* Headings */
+.role-card h2 {
+  font-size: 1.6em;
+  color: #008080;
+  margin-bottom: 10px;
+}
+
+/* Paragraph */
+.role-card p {
+  font-size: 0.95em;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.role-card button {
+  padding: 10px 25px;
+  background: #008080;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.role-card button:hover {
+  background: #008080;
+}
+
+.title-image {
+  width: 150px;
+  height: 150px;          
+  object-fit: auto;     
+   border-radius: 30px; 
+  display: block;
+  margin: 0 auto 20px;   
+  border: 3px solid white; 
+}

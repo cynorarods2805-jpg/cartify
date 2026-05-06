@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Online Shopping Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='description.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+     <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Logo" class="logo">
+    <h1>ABOUT US</h1>
+  </header>
+
+  <section class="intro">
+    <h2>Welcome to <span>CARTIFY</span> 🛍️</h2>
+    <p>
+      Cartify is your one-stop destination for effortless online shopping!  
+      We bring together thousands of trusted sellers and customers across India,  
+      offering high-quality products at unbeatable prices — all from the comfort of your home.
+    </p>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <img src="{{ url_for('static', filename='images/easy_shopping.png') }}" alt="Easy Shopping">
+      <h3>Seamless Experience</h3>
+      <p>Our intuitive design ensures that shopping and selling are simple, quick, and enjoyable.</p>
+    </div>
+
+    <div class="feature-card">
+      <img src="{{ url_for('static', filename='images/trusted_sellers.png') }}" alt="Trusted Sellers">
+      <h3>Trusted Sellers</h3>
+      <p>We verify every seller to maintain quality and trust in every transaction you make.</p>
+    </div>
+
+    <div class="feature-card">
+      <img src="{{ url_for('static', filename='images/fast_delivery.png') }}" alt="Fast Delivery">
+      <h3>Fast Delivery</h3>
+      <p>From checkout to doorstep — our delivery partners make sure your orders reach you on time.</p>
+    </div>
+  </section>
+
+  <section class="mission">
+    <h2>Our Mission 🎯</h2>
+    <p>
+      We aim to make online shopping more reliable, enjoyable, and personalized for everyone.  
+      By connecting people through technology, we’re not just selling — we’re building trust and community.  
+    </p>
+  </section>
+
+  <footer class="footer">
+      <section class="developers">
+    <h2>Reach Us Out At 📬</h2>
+    <p>If you have any questions, suggestions, or want to collaborate, feel free to contact us!</p>
+
+    <div class="developer-cards">
+      <div class="dev-card">
+        <img src="{{ url_for('static', filename='images/cynora.png') }}" alt="Developer 1">
+        <h3>Cynora Rodrigues</h3>
+        <p class="contact">📧 cynorarods2805@gmail.com</p>
+          <p class="contact_no">📧 9309501536</p>
+      </div>
+
+      <div class="dev-card">
+        <img src="{{ url_for('static', filename='images/diya.png') }}" alt="Developer 2">
+        <h3>Diya Shanbhag</h3>
+          <p class="contact">📧 diyashabhag2005@gmail.com</p>
+        <p class="contact_">📧7387797988</p>
+      </div>
+
+      <div class="dev-card">
+        <img src="{{ url_for('static', filename='images/aman.png') }}" alt="Developer 3">
+        <h3>Aman Painginkar</h3>
+          <p class="contact">📧 painginkaraman@gmail.com</p>
+        <p class="contact">📧 9309746218</p>
+      </div>
+    </div>
+  </section>
+    <p>© 2025 Cartify | Designed with ❤️ to make your shopping easier</p>
+  </footer>
+
+</body>
+</html>

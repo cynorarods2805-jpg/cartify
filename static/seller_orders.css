@@ -1,0 +1,160 @@
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background-color: #f8fafc;
+  color: black;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background-color: #008080;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.btn-back {
+  background-color: #008080;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-back {
+  background-color: white;
+  color: #008080;
+} 
+
+
+/* ===== CONTAINER ===== */
+.container {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  max-width: 1200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== TABLE ===== */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table thead {
+  background-color: #008080;
+  color: white;
+}
+
+.orders-table th, .orders-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+
+/* ===== BUTTONS ===== */
+.btn-view {
+  background-color: #008080;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-view:hover {
+  background-color: #008080;
+}
+
+/* ===== STATUS TAGS ===== */
+.status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.processing { background-color: #ede9fe; color: #5b21b6; }
+.status.shipped { background-color: #dbeafe; color: #1e3a8a; }
+.status.delivered { background-color: #dcfce7; color: #166534; }
+.status.cancelled { background-color: #fee2e2; color: #991b1b; }
+.status.returned { background-color: #fef2f2; color: yellow; }
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 8% auto;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+#modal-body p {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== EMPTY STATE ===== */
+.no-orders {
+  text-align: center;
+  color: #64748b;
+  font-size: 1.2rem;
+  padding: 2rem 0;
+}
+
+.title-image {
+  width: 80px;
+  height: auto;          
+  object-fit: auto;     
+   border-radius: 15px; 
+  display: block;
+  margin-left:15px;   
+  border: 3px solid white; 
+}
